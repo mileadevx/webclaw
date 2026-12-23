@@ -24,7 +24,7 @@ jobs:
   preflight:
     name: Release preflight
     if: github.event_name == 'push'
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -178,7 +178,7 @@ jobs:
     name: Release
     if: github.event_name == 'push'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
     steps:
@@ -218,7 +218,7 @@ jobs:
     # tags contain a hyphen and are skipped). Requires the NPM_TOKEN repo
     # secret: an npm automation token with publish rights on the @webclaw scope.
     if: ${{ github.event_name == 'push' && !contains(github.ref_name, '-') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
@@ -250,7 +250,7 @@ jobs:
     # workflow_dispatch to (re)publish an existing tag's image. `always()` lets
     # it run even though `release` is skipped on a manual dispatch.
     if: ${{ always() && (github.event_name == 'workflow_dispatch' || needs.release.result == 'success') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
@@ -337,7 +337,7 @@ jobs:
     # Skipped for prereleases (hyphenated tags like v1.2.3-rc1) so the formula
     # keeps pointing at the latest stable, never an rc.
     if: ${{ always() && needs.docker.result == 'success' && !contains(github.event.inputs.tag || github.ref_name, '-') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     steps:
