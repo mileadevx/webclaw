@@ -68,17 +68,17 @@ jobs:
           # toolchain tracks the runner's distro too, so this lowers both
           # targets. See #73. Don't bump to ubuntu-latest.
           - target: x86_64-unknown-linux-gnu
-            os: ubuntu-22.04
+            os: self-hosted
           - target: aarch64-unknown-linux-gnu
-            os: ubuntu-22.04
+            os: self-hosted
           # musl static builds: glibc-independent, run on ANY Linux (Alpine,
           # Amazon Linux 2023, RHEL 9, old distros) where the gnu builds can't.
           # cargo-zigbuild links statically, so the host glibc is irrelevant —
           # ubuntu-latest is fine. See #73.
           - target: x86_64-unknown-linux-musl
-            os: ubuntu-latest
+            os: self-hosted
           - target: aarch64-unknown-linux-musl
-            os: ubuntu-latest
+            os: self-hosted
           - target: x86_64-pc-windows-msvc
             os: windows-latest
 
